@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
+﻿import { useCallback, useEffect, useState } from 'react'
 import { exportForensicReport } from '../utils/exportReport.js'
 
-const API_HISTORY_URL = 'http://localhost:8000/api/history'
-const API_STATS_URL = 'http://localhost:8000/api/history/stats'
+const API_HISTORY_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '') + '/api/history'
+const API_STATS_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '') + '/api/history/stats'
 
 const MODULE_FILTERS = [
   { id: 'all', label: 'All' },
@@ -61,7 +61,7 @@ function getModuleMeta(moduleName) {
 }
 
 function formatTimestamp(isoString) {
-  if (!isoString) return '—'
+  if (!isoString) return 'â€”'
   const date = new Date(isoString)
   if (Number.isNaN(date.getTime())) return isoString
   return date.toLocaleString(undefined, {
@@ -390,7 +390,7 @@ export default function DashboardHistory() {
             {stats.high_risk_count}
           </p>
           <p className="mt-1 text-xs text-red-200/60">
-            Score 66–100 alerts
+            Score 66â€“100 alerts
           </p>
         </div>
 
@@ -402,7 +402,7 @@ export default function DashboardHistory() {
             {stats.safe_count}
           </p>
           <p className="mt-1 text-xs text-emerald-200/60">
-            Score 0–30 verified
+            Score 0â€“30 verified
           </p>
         </div>
 
@@ -711,3 +711,4 @@ export default function DashboardHistory() {
     </div>
   )
 }
+

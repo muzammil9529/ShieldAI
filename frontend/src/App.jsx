@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
+﻿import { useCallback, useEffect, useState } from 'react'
 import DashboardHistory from './components/DashboardHistory.jsx'
 import DeepfakeAnalyzer from './components/DeepfakeAnalyzer.jsx'
 import ScamAnalyzer from './components/ScamAnalyzer.jsx'
 import UrlScanner from './components/UrlScanner.jsx'
 
-const API_HEALTH_URL = 'http://localhost:8000/api/health'
+const API_HEALTH_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '') + '/api/health'
 
 const TABS = [
   {
@@ -195,3 +195,4 @@ export default function App() {
     </div>
   )
 }
+

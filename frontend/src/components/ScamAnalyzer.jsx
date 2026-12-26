@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { exportForensicReport } from '../utils/exportReport.js'
 
-const API_SCAM_URL = 'http://localhost:8000/api/scan/scam'
+const API_SCAM_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '') + '/api/scan/scam'
 const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp']
 const MAX_FILE_BYTES = 5 * 1024 * 1024
 
@@ -381,7 +381,7 @@ export default function ScamAnalyzer() {
                 Screenshot Image (Optional)
               </span>
               <span className="font-mono text-[11px] text-slate-500">
-                PNG / JPG / WEBP · Max 5 MB
+                PNG / JPG / WEBP Â· Max 5 MB
               </span>
             </div>
 
@@ -588,7 +588,7 @@ export default function ScamAnalyzer() {
               <div className="mt-2 flex justify-between font-mono text-[10px] uppercase tracking-wider text-slate-500">
                 <span>0 Safe</span>
                 <span>31 Suspicious</span>
-                <span>66–100 High Risk</span>
+                <span>66â€“100 High Risk</span>
               </div>
             </div>
           </div>
@@ -704,3 +704,4 @@ export default function ScamAnalyzer() {
     </div>
   )
 }
+

@@ -1,7 +1,7 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { exportForensicReport } from '../utils/exportReport.js'
 
-const API_SCAN_URL = 'http://localhost:8000/api/scan/url'
+const API_SCAN_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '') + '/api/scan/url'
 
 const SAMPLE_URLS = [
   {
@@ -390,7 +390,7 @@ export default function UrlScanner() {
               <div className="mt-2 flex justify-between font-mono text-[10px] uppercase tracking-wider text-slate-500">
                 <span>0 Safe</span>
                 <span>31 Suspicious</span>
-                <span>66–100 High Risk</span>
+                <span>66â€“100 High Risk</span>
               </div>
             </div>
           </div>
@@ -606,3 +606,4 @@ export default function UrlScanner() {
     </div>
   )
 }
+

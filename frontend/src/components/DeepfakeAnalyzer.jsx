@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { exportForensicReport } from '../utils/exportReport.js'
 
-const API_DEEPFAKE_URL = 'http://localhost:8000/api/scan/deepfake'
+const API_DEEPFAKE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/$/, '') + '/api/scan/deepfake'
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp']
 const MAX_FILE_BYTES = 10 * 1024 * 1024
 
@@ -340,7 +340,7 @@ export default function DeepfakeAnalyzer() {
               Drop an image here or click to upload
             </p>
             <p className="mt-1 text-xs text-slate-500">
-              JPEG, PNG, or WEBP · Max 10 MB · Photos, portraits, profile pics,
+              JPEG, PNG, or WEBP Â· Max 10 MB Â· Photos, portraits, profile pics,
               or viral images
             </p>
           </div>
@@ -352,7 +352,7 @@ export default function DeepfakeAnalyzer() {
                   {selectedFile.name}
                 </p>
                 <p className="font-mono text-[11px] text-slate-500">
-                  {formatFileSize(selectedFile.size)} ·{' '}
+                  {formatFileSize(selectedFile.size)} Â·{' '}
                   {selectedFile.type || 'image'}
                 </p>
               </div>
@@ -466,7 +466,7 @@ export default function DeepfakeAnalyzer() {
                   </button>
                 </div>
                 <p className="mt-3 font-mono text-xs text-slate-400">
-                  {meta?.format} · {meta?.resolution} · {meta?.file_size_kb} KB
+                  {meta?.format} Â· {meta?.resolution} Â· {meta?.file_size_kb} KB
                 </p>
               </div>
 
@@ -492,7 +492,7 @@ export default function DeepfakeAnalyzer() {
               <div className="mt-2 flex justify-between font-mono text-[10px] uppercase tracking-wider text-slate-500">
                 <span>0 Safe</span>
                 <span>31 Suspicious</span>
-                <span>66–100 High Risk</span>
+                <span>66â€“100 High Risk</span>
               </div>
             </div>
           </div>
@@ -640,3 +640,4 @@ export default function DeepfakeAnalyzer() {
     </div>
   )
 }
+
