@@ -66,4 +66,3 @@ Open `http://localhost:5173` in your browser.
 
 ## Author
 Built by **Shaikh Muzammil Hashmi**
-yahi wala kya
